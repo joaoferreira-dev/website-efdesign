@@ -1,0 +1,33 @@
+:root {
+  /* Oryzo Warm Tactile Palette */
+  --bg: #100904;
+  --surface: #19100a;
+  --surface-elevated: #23160d;
+  --ink: #ffedd7;
+  --ink-muted: #a89786;
+  --accent: #dc5000;
+  --hairline: rgba(255, 237, 215, 0.13);
+
+  /* Light-Mode Interlude (Cream + Forest Olive + Sand) */
+  --cream: #ffedd7;
+  --cream-surface: #f6e0c6;
+  --olive: #445231;
+  --olive-light: #5d6c49;
+  --ink-dark: #100904;
+  --ink-dark-muted: #524336;
+  --hairline-dark: rgba(16, 9, 4, 0.14);
+
+  /* Fonts */
+  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Literata', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Equal Edges */
+  --wrap-max: 1280px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* Motion */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}

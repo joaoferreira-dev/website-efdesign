@@ -1,0 +1,940 @@
+/* ==========================================================================
+   Ambient Studio Light (Pure CSS, Zero WebGL, 60 FPS)
+   ========================================================================== */
+.ambient-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+  transition: opacity 420ms var(--ease-ui);
+}
+
+.ambient-stage--hidden {
+  opacity: 0;
+}
+
+.ambient-glow {
+  position: absolute;
+  top: -18%;
+  right: -12%;
+  width: 68vw;
+  height: 68vw;
+  max-width: 960px;
+  max-height: 960px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 80, 0, 0.16) 0%, rgba(56, 36, 22, 0.2) 45%, transparent 72%);
+  transition: transform 900ms var(--ease-enter);
+}
+
+.ambient-stage[data-chapter='manifesto'] .ambient-glow {
+  transform: translate(-24vw, 18vh);
+}
+
+.ambient-stage[data-chapter='sob-medida'] .ambient-glow {
+  transform: translate(-8vw, 24vh);
+}
+
+.ambient-stage[data-chapter='produtos'] .ambient-glow {
+  transform: translate(-36vw, 12vh);
+}
+
+.ambient-stage[data-chapter='solucoes'] .ambient-glow {
+  transform: translate(-18vw, 26vh);
+}
+
+.ambient-stage[data-chapter='contato'] .ambient-glow {
+  transform: translate(-28vw, 34vh);
+}
+
+.site-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Minimalist Header (4 quiet sentence-case links, adaptive light inversion)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  transition: color 240ms var(--ease-ui), background-color 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+}
+
+.site-header--light {
+  color: var(--ink-dark);
+  background: var(--cream);
+  border-bottom-color: var(--hairline-dark);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.brand-ef {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.brand-design {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity 150ms var(--ease-ui);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 150ms var(--ease-ui);
+}
+
+.nav-link:hover,
+.nav-link--active {
+  opacity: 1;
+}
+
+.nav-link:hover::after,
+.nav-link--active::after {
+  transform: scaleX(1);
+}
+
+.nav-mobile-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px var(--gutter) 40px;
+}
+
+.mobile-drawer__list {
+  display: flex;
+  flex-direction: column;
+  margin-block: auto;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none;
+  }
+  .nav-mobile-btn {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   Buttons & Links
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 150ms var(--ease-ui),
+    background-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn--primary {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 237, 215, 0.35);
+  transition: color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+}
+
+.text-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ==========================================================================
+   Typography & Generous Section Rhythm
+   ========================================================================== */
+.section {
+  padding-block: clamp(96px, 12vw, 168px);
+}
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 6.8vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.heading-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.heading-md {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   1. Pure Typographic Hero
+   ========================================================================== */
+.hero-section {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 108px;
+  padding-bottom: 72px;
+}
+
+.hero-inner {
+  max-width: 900px;
+}
+
+.hero-lead {
+  margin-top: 28px;
+  max-width: 48ch;
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  line-height: 1.55;
+  color: rgba(255, 237, 215, 0.82);
+}
+
+.hero-actions {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+
+/* ==========================================================================
+   2. Scroll-Scrubbed Kinetic Statement (#manifesto)
+   ========================================================================== */
+.manifesto-section {
+  min-height: 78svh;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.manifesto-text {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.manifesto-phrase {
+  transition: color 220ms var(--ease-ui), opacity 220ms var(--ease-ui);
+}
+
+/* ==========================================================================
+   3. Live Engineering Frame (#sob-medida)
+   ========================================================================== */
+.demo-section {
+  border-top: 1px solid var(--hairline);
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.demo-tabs {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.demo-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-ui), padding-left 180ms var(--ease-ui);
+}
+
+.demo-tab-btn:hover,
+.demo-tab-btn.is-active {
+  color: var(--ink);
+  padding-left: 8px;
+}
+
+.demo-tab-btn.is-active {
+  border-bottom-color: var(--accent);
+}
+
+.demo-window {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.demo-window__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.frame-pause-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
+}
+
+.frame-pause-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.city-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.city-pill {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 150ms var(--ease-ui), color 150ms var(--ease-ui), background-color 150ms var(--ease-ui);
+}
+
+.city-pill:hover,
+.city-pill.is-active {
+  border-color: var(--accent);
+  background: rgba(220, 80, 0, 0.14);
+  color: var(--ink);
+}
+
+.deduction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deduction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(16, 9, 4, 0.55);
+  border: 1px solid transparent;
+  opacity: 0.4;
+  transition: opacity 240ms var(--ease-ui), border-color 240ms var(--ease-ui);
+}
+
+.deduction-row.is-done {
+  opacity: 1;
+  border-color: rgba(220, 80, 0, 0.35);
+}
+
+.deduction-row__label {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.deduction-row__value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-align: right;
+}
+
+@keyframes pulse-dash {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.pulse-line {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 9;
+  animation: pulse-dash 1.4s linear infinite;
+}
+
+.proto-stage {
+  display: grid;
+  gap: 16px;
+}
+
+.proto-panel {
+  border-radius: 12px;
+  padding: 20px;
+  background: rgba(16, 9, 4, 0.7);
+  border: 1px solid var(--hairline);
+  transition: border-color 240ms var(--ease-ui);
+}
+
+.proto-panel--live {
+  border-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+  }
+  .deduction-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .deduction-row__value {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   4. Sticky Pinned Chapters (#produtos)
+   ========================================================================== */
+.chapters-section {
+  border-top: 1px solid var(--hairline);
+}
+
+.chapters-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.chapters-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-item {
+  padding-block: 40px;
+  border-top: 1px solid var(--hairline);
+  cursor: pointer;
+  opacity: 0.48;
+  transition: opacity 220ms var(--ease-ui);
+}
+
+.chapter-item:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.chapter-item.is-active,
+.chapter-item:hover {
+  opacity: 1;
+}
+
+.chapter-sticky-wrap {
+  position: sticky;
+  top: 108px;
+}
+
+.chapter-stage-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: rgba(220, 80, 0, 0.14);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-ui);
+}
+
+.sim-btn:hover,
+.sim-btn.is-active {
+  background: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .chapters-grid {
+    grid-template-columns: 1fr;
+  }
+  .chapter-sticky-wrap {
+    position: static;
+  }
+  .chapter-item {
+    opacity: 1;
+    padding-block: 28px;
+  }
+}
+
+/* ==========================================================================
+   5. Cream Interlude (#origem — #ffedd7 + #445231 + #f6e0c6)
+   ========================================================================== */
+.origin-section {
+  background-color: var(--cream);
+  color: var(--ink-dark);
+}
+
+.origin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.origin-plate {
+  margin-top: 36px;
+  border-radius: 18px;
+  padding: 36px 28px;
+  background-color: var(--cream-surface);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.origin-olive-block {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background-color: var(--olive);
+  flex-shrink: 0;
+}
+
+.apps-minimal-row {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline-dark);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+}
+
+.app-minimal-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-dark);
+  transition: color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+}
+
+.app-minimal-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .origin-grid,
+  .apps-minimal-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   6. Minimal Case Index (#cases)
+   ========================================================================== */
+.cases-list {
+  margin-top: 48px;
+  border-top: 1px solid var(--hairline);
+}
+
+.case-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.case-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding-block: 26px;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.3fr) minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease-ui);
+}
+
+.case-trigger:hover {
+  color: var(--accent);
+}
+
+.case-detail {
+  padding-bottom: 26px;
+  padding-left: calc(30% + 24px);
+  max-width: 72ch;
+  color: var(--ink-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .case-trigger {
+    grid-template-columns: 1fr auto;
+  }
+  .case-detail {
+    padding-left: 0;
+  }
+}
+
+/* ==========================================================================
+   7. Minimal Scope Selector (#solucoes)
+   ========================================================================== */
+.scope-section {
+  border-top: 1px solid var(--hairline);
+}
+
+.scope-tabs {
+  margin-top: 32px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.scope-tab {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
+}
+
+.scope-tab.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.scope-panel {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.scope-layers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scope-layer-btn {
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(16, 9, 4, 0.65);
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-ui), color 220ms var(--ease-ui), background-color 220ms var(--ease-ui);
+}
+
+.scope-layer-btn.is-active {
+  border-color: var(--accent);
+  background: rgba(220, 80, 0, 0.14);
+  color: var(--ink);
+}
+
+.scope-bus-line {
+  stroke: var(--hairline);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.scope-bus-line.is-active {
+  stroke: var(--accent);
+  stroke-width: 2;
+  animation: pulse-dash 1.2s linear infinite;
+}
+
+@media (max-width: 860px) {
+  .scope-panel {
+    grid-template-columns: 1fr;
+  }
+  .scope-tabs {
+    border-radius: 16px;
+  }
+}
+
+/* ==========================================================================
+   8. Calm Closing & Contact Footer (#contato)
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(96px, 11vw, 150px);
+  padding-bottom: 56px;
+}
+
+.footer-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.underline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 237, 215, 0.25);
+  padding: 10px 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  transition: border-color 150ms var(--ease-ui);
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #ff8f5c;
+}
+
+.footer-bottom {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(10, 5, 2, 0.94);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 580px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 28px;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
